@@ -1,0 +1,81 @@
+.row {
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 100ms;
+  animation: rowIn 240ms var(--ease-out) both;
+  animation-delay: calc(var(--index, 0) * 20ms);
+}
+
+@keyframes rowIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.row:hover { background: var(--bg-surface); }
+.row:active { background: var(--bg-inset); }
+
+.row.active {
+  background: var(--red-bg);
+}
+.row.active:hover { background: rgba(192,57,43,0.11); }
+
+.td {
+  padding: 9px 14px;
+  vertical-align: middle;
+  font-size: 13px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.rank {
+  color: var(--ink-dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  width: 36px;
+  text-align: right;
+  padding-right: 8px;
+}
+
+.mono { font-family: var(--font-mono); }
+.right { text-align: right; }
+.muted { color: var(--ink-muted); }
+
+.coinInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.coinImg {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.coinName {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.coinSymbol {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-dim);
+  margin-top: 1px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 11.5px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.pos { background: var(--green-bg); color: var(--green); }
+.neg { background: var(--red-bg);   color: var(--red); }
+
+@media (max-width: 768px) { .hideOnMobile { display: none; } }
