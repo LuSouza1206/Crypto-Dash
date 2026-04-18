@@ -1,0 +1,50 @@
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.errorBanner {
+  padding: 8px 28px;
+  background: var(--red-bg);
+  border-bottom: 1px solid var(--red-border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--red);
+}
+
+.main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+  height: calc(100dvh - 110px);
+}
+
+.main.split {
+  grid-template-columns: 1fr 360px;
+}
+
+.tablePane {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.detailPane {
+  overflow-y: auto;
+  border-left: 1px solid var(--border-mid);
+  background: var(--bg-surface);
+}
+
+@media (max-width: 900px) {
+  .main.split {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+  .detailPane {
+    border-left: none;
+    border-top: 2px solid var(--ink);
+    max-height: 400px;
+  }
+}
